@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixWeave Editor | Static Photo Collage Maker</title>
+    <meta name="description" content="Create beautiful photo collages completely inside your browser. Privacy-first, offline capable.">
+    
+    <!-- PWA & Favicons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+    <meta property="og:title" content="PixWeave Editor | Static Photo Collage Maker">
+    <meta property="og:description" content="Create beautiful photo collages completely inside your browser. Privacy-first, offline capable.">
+    <meta property="og:image" content="https://rizvee.github.io/PIXWEAVE/assets/og-image.jpg">
+    <meta property="og:url" content="https://rizvee.github.io/PIXWEAVE/collage.html">
+    <meta property="og:type" content="website">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/editor.css">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="navbar-brand">PIXWEAVE</a>
+        <ul class="navbar-nav">
+            <li><a href="collage.html" class="active">Editor</a></li>
+            <li><a href="frames.html">Gallery</a></li>
+        </ul>
+    </nav>
+
+    <div class="editor-wrapper">
+        <aside class="editor-sidebar">
+            <div class="sidebar-tabs">
+                <button class="sidebar-tab active" data-target="tab-photos">Photos</button>
+                <button class="sidebar-tab" data-target="tab-layouts">Layout</button>
+                <button class="sidebar-tab" data-target="tab-style">Style</button>
+            </div>
+            
+            <div class="sidebar-content">
+                <!-- Tab: Photos -->
+                <div id="tab-photos" class="tab-panel active">
+                    <div class="photo-upload-zone" id="drop-zone">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag photos here or click to upload</p>
+                        <small style="color: #888;">Max 50 photos. Files stay on your device.</small>
+                    </div>
+                    <input type="file" id="photo-input" multiple accept="image/png, image/jpeg, image/webp">
+                    
+                    <div class="panel-section">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                            <h4>Gallery (<span id="photo-count">0</span>)</h4>
+                            <button id="clear-photos-btn" class="btn btn-ghost" style="padding: 0.2rem 0.5rem; font-size: 0.8rem;"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <div class="uploaded-photos-grid" id="photo-gallery">
+                            <!-- Thumbnails populate here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Layouts -->
+                <div id="tab-layouts" class="tab-panel">
+                    <div class="panel-section">
+                        <h4>Aspect Ratio</h4>
+                        <select id="ratio-select" class="form-select w-100" style="width: 100%;">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                    
+                    <div class="panel-section">
+                        <h4>Templates</h4>
+                        <select id="layout-category" class="form-select mb-2" style="width: 100%;">
+                            <option value="all">All</option>
+                            <option value="Single">Single</option>
+                            <option value="Split">Split (2)</option>
+                            <option value="Trio">Trio (3)</option>
+                            <option value="Quad">Quad (4)</option>
+                            <option value="Five">Five (5)</option>
+                            <option value="Six">Six (6)</option>
+                            <option value="Seven/Eight">Seven/Eight (7-8)</option>
+                            <option value="Mosaic">Mosaic (9+)</option>
+                        </select>
+                        <div class="layouts-grid" id="layouts-container">
+                            <!-- Previews populate here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Style -->
+                <div id="tab-style" class="tab-panel">
+                    <div class="panel-section">
+                        <h4>Frame & Spacing</h4>
+                        <div class="setting-row" style="flex-direction: column; align-items: flex-start;">
+                            <label class="setting-label mb-1">Frame Style</label>
+                            <select id="frame-select" class="form-select mb-3" style="width: 100%;">
+                                <!-- Populated by JS -->
+                            </select>
+                        </div>
+                        
+                        <div class="setting-row">
+                            <label class="setting-label">Gap Size (<span id="gap-value">10</span>px)</label>
+                        </div>
+                        <input type="range" id="gap-slider" min="0" max="50" value="10" class="range-slider">
+                        
+                        <div class="setting-row">
+                            <label class="setting-label">Border Radius (<span id="radius-value">0</span>px)</label>
+                        </div>
+                        <input type="range" id="radius-slider" min="0" max="50" value="0" class="range-slider">
+                    </div>
+                    
+                    <div class="panel-section">
+                        <h4>Global Filter</h4>
+                        <select id="global-filter" class="form-select w-100" style="width: 100%;">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="editor-workspace" id="workspace-bg">
+            <div class="toolbar">
+                <div class="toolbar-group">
+                    <button class="icon-btn" id="btn-undo" title="Undo (Ctrl+Z)" disabled><i class="fas fa-undo"></i></button>
+                    <button class="icon-btn" id="btn-redo" title="Redo (Ctrl+Y)" disabled><i class="fas fa-redo"></i></button>
+                    <button class="icon-btn" id="btn-clear-canvas" title="Clear All Cells"><i class="fas fa-eraser"></i></button>
+                </div>
+                <div class="toolbar-group">
+                    <button class="btn btn-primary" id="btn-export-modal"><i class="fas fa-download"></i> EXPORT</button>
+                </div>
+            </div>
+            
+            <div class="canvas-container" id="workspace-container">
+                <div class="collage-canvas" id="main-canvas">
+                    <div class="collage-frame-padding" id="canvas-padding">
+                        <div class="collage-grid" id="canvas-grid">
+                            <!-- Cells generated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="modal-overlay" id="export-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Export Collage</h3>
+                <button class="close-modal" id="close-export">&times;</button>
+            </div>
+            <p class="mb-3" style="color: #888;">Select export format and quality. Processing happens entirely on your device.</p>
+            <div class="export-options">
+                <button class="btn btn-outline w-100" style="width:100%" id="export-png-1x"><i class="fas fa-image"></i> Standard PNG (1x)</button>
+                <button class="btn btn-primary w-100" style="width:100%" id="export-png-2x"><i class="fas fa-gem"></i> High-Res PNG (2x)</button>
+                <button class="btn btn-primary w-100" style="width:100%" id="export-png-4x"><i class="fas fa-print"></i> Ultra-Res PNG (4x Print)</button>
+                <button class="btn btn-outline w-100" style="width:100%" id="export-jpeg"><i class="fas fa-file-image"></i> Optimized JPEG (95%)</button>
+            </div>
+            <div class="export-stats mt-3" id="export-info" style="text-align:center;">
+                Powered by html2canvas
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="assets/js/layouts.js"></script>
+    <script src="assets/js/editor.js"></script>
+</body>
+</html>

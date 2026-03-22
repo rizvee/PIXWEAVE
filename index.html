@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixWeave | Free Online Photo Collage Maker</title>
+    <meta name="description" content="Create stunning photo collages instantly in your browser with PixWeave. No signup, no uploads. 100% private, free, and offline capable.">
+    <link rel="canonical" href="https://rizvee.github.io/PIXWEAVE/">
+    
+    <!-- PWA & Favicons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#f0a500">
+    <meta property="og:title" content="PixWeave | Free Online Photo Collage Maker">
+    <meta property="og:description" content="Create stunning photo collages instantly in your browser. Privacy-first, offline capable.">
+    <meta property="og:image" content="https://rizvee.github.io/PIXWEAVE/assets/og-image.jpg">
+    <meta property="og:url" content="https://rizvee.github.io/PIXWEAVE/">
+    <meta property="og:type" content="website">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    
+    <!-- Schema Markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "PixWeave",
+      "url": "https://rizvee.github.io/PIXWEAVE/",
+      "description": "A static, offline-capable photo collage making tool.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "All"
+    }
+    </script>
+    
+    <style>
+        .hero {
+            text-align: center;
+            padding: 6rem 2rem;
+            background: radial-gradient(circle at center, #1a1a1a 0%, var(--bg) 100%);
+        }
+        .hero h1 {
+            font-size: 5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+            color: #ccc;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        .feature-card {
+            background: var(--panel-bg);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+        .feature-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+        .faq {
+            max-width: 800px;
+            margin: 4rem auto;
+        }
+        .faq-item {
+            margin-bottom: 2rem;
+        }
+        .faq-item h3 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="navbar-brand">PIXWEAVE</a>
+        <ul class="navbar-nav">
+            <li><a href="collage.html">Editor</a></li>
+            <li><a href="frames.html">Gallery</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Weave Your Memories</h1>
+                <p>The fastest, most elegant way to create photo collages online. 100% private. No signup required.</p>
+                <div style="display: flex; gap: 1rem; justify-content: center;">
+                    <a href="collage.html" class="btn btn-primary" style="font-size: 1.5rem; padding: 1rem 3rem;">Start Creating</a>
+                    <a href="frames.html" class="btn btn-outline" style="font-size: 1.5rem; padding: 1rem 3rem;">View Frames</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="container">
+            <h2 class="text-center mt-4">Why PixWeave?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Absolute Privacy</h3>
+                    <p>Your photos never leave your device. All processing happens entirely within your web browser. No uploads, no servers.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3>38 Stunning Layouts</h3>
+                    <p>From sleek splits to massive 16-photo grids, find the perfect composition for your narrative.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Pro Filters & Frames</h3>
+                    <p>20 bespoke frame styles and 11 high-quality filters giving your collages a premium, curated look.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Offline Capable</h3>
+                    <p>Install PixWeave as a Progressive Web App (PWA) and use it anywhere, anytime, without an internet connection.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container faq">
+            <h2 class="text-center mb-4">Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <h3>Is PixWeave completely free?</h3>
+                <p>Yes! PixWeave is an open-source tool, completely free to use with no hidden fees or premium tiers.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3>Are my photos safe?</h3>
+                <p>100% safe. PixWeave is a static website. It uses JavaScript to process images directly in your browser. We have no servers to upload to, meaning your photos never leave your computer.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3>What is the maximum export resolution?</h3>
+                <p>You can export your collages up to 4x their screen resolution, ensuring high-quality, print-ready results.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 PixWeave. Free to use. Open source.</p>
+        <p>Crafted with ♥ by <a href="https://github.com/rizvee" target="_blank" rel="noopener">Hasan Rizvee</a></p>
+        <div class="footer-links">
+            <a href="https://rizvee.github.io" target="_blank" rel="noopener">Portfolio</a>
+            <a href="https://github.com/rizvee" target="_blank" rel="noopener">GitHub</a>
+        </div>
+    </footer>
+    
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('sw.js').catch(err => {
+            console.log('SW registration failed: ', err);
+          });
+        });
+      }
+    </script>
+</body>
+</html>

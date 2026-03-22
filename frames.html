@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frame Gallery | PixWeave</title>
+    <meta name="description" content="Explore the diverse collection of frames available in PixWeave, from classic borders to neon and vintage styles.">
+    
+    <!-- PWA & Favicons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+    <meta property="og:title" content="Frame Gallery | PixWeave">
+    <meta property="og:description" content="Explore the diverse collection of frames available in PixWeave, from classic borders to neon and vintage styles.">
+    <meta property="og:image" content="https://rizvee.github.io/PIXWEAVE/assets/og-image.jpg">
+    <meta property="og:url" content="https://rizvee.github.io/PIXWEAVE/frames.html">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="assets/css/main.css">
+    
+    <style>
+        .gallery-header {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--panel-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .frame-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .frame-card {
+            background: var(--bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .frame-preview {
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #222; /* Wall behind the frame */
+        }
+        .frame-demo {
+            width: 150px;
+            height: 150px;
+            display: flex;
+            transition: transform 0.3s;
+        }
+        .frame-card:hover .frame-demo {
+            transform: scale(1.05);
+        }
+        .frame-demo-inner {
+            flex: 1;
+            background: url('https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&q=80&w=400') center/cover;
+        }
+        .frame-info {
+            padding: 1.5rem;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+        .frame-info h3 {
+            margin: 0;
+            color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="navbar-brand">PIXWEAVE</a>
+        <ul class="navbar-nav">
+            <li><a href="collage.html">Editor</a></li>
+            <li><a href="frames.html" class="active">Gallery</a></li>
+        </ul>
+    </nav>
+
+    <header class="gallery-header">
+        <h1>Frame Collection</h1>
+        <p class="mt-2" style="color: #ccc; font-size: 1.2rem;">20 beautiful borders mapped directly into PixWeave.</p>
+    </header>
+
+    <main class="container">
+        <div class="frame-grid" id="frame-gallery">
+            <!-- Intersected by JS -->
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 PixWeave. Free to use. Open source.</p>
+        <p>Crafted with ♥ by <a href="https://github.com/rizvee" target="_blank" rel="noopener">Hasan Rizvee</a></p>
+        <div class="footer-links">
+            <a href="https://rizvee.github.io" target="_blank" rel="noopener">Portfolio</a>
+            <a href="https://github.com/rizvee" target="_blank" rel="noopener">GitHub</a>
+        </div>
+    </footer>
+
+    <script src="assets/js/layouts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('frame-gallery');
+            
+            PixWeaveData.frames.forEach(frame => {
+                const card = document.createElement('div');
+                card.className = 'frame-card';
+                
+                // Style the frame demo literally with the exact config
+                let cssExtras = frame.css ? frame.css : '';
+                let padding = isNaN(frame.padding) ? frame.padding : `${frame.padding}px`;
+                let innerBorder = frame.innerBorder ? `border: ${frame.innerBorder};` : '';
+                
+                card.innerHTML = `
+                    <div class="frame-preview">
+                        <div class="frame-demo" style="background: ${frame.bg}; padding: ${padding}; ${cssExtras}">
+                            <div class="frame-demo-inner" style="${innerBorder}"></div>
+                        </div>
+                    </div>
+                    <div class="frame-info">
+                        <h3>${frame.name}</h3>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        });
+    </script>
+</body>
+</html>
